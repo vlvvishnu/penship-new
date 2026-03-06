@@ -1,0 +1,108 @@
+@theme {
+  /* Warm, professional palette inspired by fountain pen ink */
+  --color-background: oklch(98% 0.01 40);
+  --color-foreground: oklch(20% 0.015 30);
+  
+  --color-card: oklch(99% 0.015 40);
+  --color-card-foreground: oklch(20% 0.015 30);
+  
+  --color-popover: oklch(99% 0.015 40);
+  --color-popover-foreground: oklch(20% 0.015 30);
+  
+  /* Orange/amber accent - Penship brand color #f4a825 */
+  --color-primary: #f4a825;
+  --color-primary-foreground: #1a1a1a;
+  
+  --color-secondary: oklch(94% 0.01 40);
+  --color-secondary-foreground: oklch(30% 0.015 30);
+  
+  --color-muted: oklch(92% 0.005 40);
+  --color-muted-foreground: oklch(55% 0.01 30);
+  
+  --color-accent: #f4a825;
+  --color-accent-foreground: #1a1a1a;
+  
+  --color-destructive: oklch(55% 0.18 0);
+  --color-destructive-foreground: oklch(100% 0 0);
+  
+  /* Verification colors */
+  --color-success: oklch(65% 0.15 145);
+  --color-success-foreground: oklch(100% 0 0);
+  --color-warning: oklch(70% 0.15 80);
+  --color-warning-foreground: oklch(20% 0.015 30);
+  
+  --color-border: oklch(88% 0.008 40);
+  --color-input: oklch(90% 0.008 40);
+  --color-ring: #f4a825;
+  
+  --radius: 0.625rem;
+
+  /* Additional custom CSS variables */
+  --primary-orange: 38 92% 50%;
+  --paper-bg: 0 0% 100%;
+  --scene-heading: 201 100% 60%;
+  --character: 318 100% 68%;
+  --dialogue: 210 11% 15%;
+  --action: 220 9% 46%;
+  --transition: 201 100% 60%;
+  --quote: 220 9% 60%;
+  --description: 220 9% 46%;
+  --editor-selection: 38 60% 85%;
+  --shadow-paper: 0 4px 24px -8px hsl(30 20% 20% / 0.15), 0 8px 48px -16px hsl(30 20% 20% / 0.1);
+}
+
+.dark {
+  /* Page Background - blue-tinted charcoal */
+  --color-background: hsl(220 20% 10%);
+  --color-foreground: hsl(210 40% 96%);
+  
+  /* Top Header Bar - slightly darker than page */
+  --color-sidebar-background: hsl(220 22% 9%);
+  
+  /* Card/toolbar background - blue-grey matching paper */
+  --color-card: hsl(220 18% 12%);
+  --color-card-foreground: hsl(210 40% 96%);
+  
+  --color-popover: hsl(220 18% 20%);
+  --color-popover-foreground: hsl(210 40% 96%);
+  
+  /* Primary Accent - amber */
+  --color-primary: hsl(38 92% 50%);
+  --color-primary-foreground: hsl(220 20% 10%);
+  
+  --color-secondary: hsl(220 18% 22%);
+  --color-secondary-foreground: hsl(210 40% 96%);
+  
+  /* Muted - for subtle elements */
+  --color-muted: hsl(220 18% 20%);
+  --color-muted-foreground: hsl(215 20% 65%);
+  
+  --color-accent: hsl(38 92% 50%);
+  --color-accent-foreground: hsl(220 20% 10%);
+  
+  --color-destructive: oklch(60% 0.16 0);
+  --color-destructive-foreground: oklch(100% 0 0);
+  
+  /* Verification colors */
+  --color-success: oklch(65% 0.15 145);
+  --color-success-foreground: oklch(100% 0 0);
+  --color-warning: oklch(70% 0.15 80);
+  --color-warning-foreground: oklch(20% 0.015 30);
+  
+  /* Borders/Dividers - blue-tinted, highly visible */
+  --color-border: hsl(220 14% 35%);
+  --color-input: hsl(220 18% 18%);
+  --color-ring: hsl(38 92% 50%);
+
+  /* Dark theme custom variables */
+  --paper-bg: 220 18% 12%;
+  --scene-heading: 201 100% 60%;
+  --character: 318 100% 68%;
+  --dialogue: 210 40% 96%;
+  --action: 215 20% 65%;
+  --transition: 201 100% 60%;
+  --quote: 215 20% 65%;
+  --description: 215 20% 65%;
+  --editor-selection: 38 50% 25%;
+  --shadow-paper: 0 4px 24px -8px hsl(220 30% 5% / 0.4), 0 8px 48px -16px hsl(220 30% 5% / 0.3);
+}

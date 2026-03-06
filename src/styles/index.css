@@ -1,0 +1,749 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  :root {
+    /* Warm, professional palette inspired by fountain pen ink */
+    --background: 40 20% 98%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 25% 99%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 25% 99%;
+    --popover-foreground: 30 10% 15%;
+
+    /* Amber/gold accent - fountain pen ink feel */
+    --primary: 35 85% 45%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 40 15% 94%;
+    --secondary-foreground: 30 10% 25%;
+
+    --muted: 40 10% 92%;
+    --muted-foreground: 30 8% 50%;
+
+    --accent: 35 70% 50%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 90%;
+    --ring: 35 85% 45%;
+
+    --radius: 0.625rem;
+
+    /* Orange CTA colors - matching #f59e0b */
+    --primary-orange: 38 92% 50%;
+    --primary-orange-light: 43 96% 56%;
+    --primary-orange-subtle: 38 92% 50%;
+
+    /* A4 Paper colors - pure white, no yellow tint */
+    --paper-bg: 0 0% 100%;
+    --paper-warm: 0 0% 100%;
+    --paper-cream: 0 0% 99%;
+    --paper-fold: 0 0% 95%;
+    --paper-fold-dark: 0 0% 90%;
+
+    /* Editor specific */
+    --editor-bg: 45 30% 97%;
+    --editor-text: 30 10% 12%;
+    --editor-line-number: 30 8% 65%;
+    --editor-selection: 35 60% 85%;
+
+    /* Screenplay element colors - matching screenshot LIGHT theme */
+    --scene-heading: 201 100% 60%;   /* #34b3ff bright blue */
+    --character: 318 100% 68%;       /* #ff5cc8 magenta/pink */
+    --dialogue: 210 11% 15%;         /* dark text for light bg */
+    --action: 220 9% 46%;            /* #6b7280 grey */
+    --transition: 201 100% 60%;      /* same blue as scene */
+    --quote: 220 9% 60%;             /* grey for quote */
+    --description: 220 9% 46%;       /* italic grey */
+    --parenthetical: 30 8% 45%;
+
+    /* Sidebar */
+    --sidebar-background: 40 18% 96%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 35 85% 45%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 40 20% 92%;
+    --sidebar-accent-foreground: 30 10% 20%;
+    --sidebar-border: 40 12% 88%;
+    --sidebar-ring: 35 85% 45%;
+
+    /* Custom effects */
+    --shadow-soft: 0 2px 8px -2px hsl(30 15% 20% / 0.08);
+    --shadow-medium: 0 4px 16px -4px hsl(30 15% 20% / 0.12);
+    --shadow-glow: 0 0 24px hsl(35 85% 45% / 0.15);
+    --shadow-paper: 0 4px 24px -8px hsl(30 20% 20% / 0.15), 0 8px 48px -16px hsl(30 20% 20% / 0.1);
+    --shadow-paper-dark: 0 4px 24px -8px hsl(220 30% 5% / 0.4), 0 8px 48px -16px hsl(220 30% 5% / 0.3);
+  }
+
+  .dark {
+    /* Page Background - blue-tinted charcoal */
+    --background: 220 20% 10%;
+    --foreground: 210 40% 96%;
+
+    /* Panels/Toolbars/Buttons - blue-grey */
+    --card: 220 18% 12%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Primary Accent - amber */
+    --primary: 38 92% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 18% 12%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 220 18% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 210 40% 96%;
+
+    /* Borders/Dividers - blue-tinted at 40% opacity */
+    --border: 220 14% 18%;
+    --input: 220 18% 12%;
+    --ring: 38 92% 50%;
+
+    /* Orange CTA colors */
+    --primary-orange: 38 92% 50%;
+    --primary-orange-light: 43 96% 56%;
+    --primary-orange-subtle: 38 92% 50%;
+
+    /* Editor Paper - blue-grey, slightly lighter */
+    --paper-bg: 220 18% 12%;
+    --paper-warm: 220 18% 12%;
+    --paper-cream: 220 18% 12%;
+    --paper-fold: 220 18% 12%;
+    --paper-fold-dark: 220 18% 12%;
+
+    /* Editor specific */
+    --editor-bg: 220 18% 12%;
+    --editor-text: 210 40% 96%;
+    --editor-line-number: 215 20% 65%;
+    --editor-selection: 38 50% 25%;
+
+    /* Screenplay element colors - DARK theme matching screenshot #34b3ff #ff5cc8 #f9fafb #d1d5db */
+    --scene-heading: 201 100% 60%;   /* #34b3ff bright blue */
+    --character: 318 100% 68%;       /* #ff5cc8 magenta/pink */
+    --dialogue: 210 40% 96%;         /* primary text */
+    --action: 215 20% 65%;           /* muted text */
+    --transition: 201 100% 60%;      /* same blue as scene */
+    --quote: 215 20% 65%;            /* muted text */
+    --description: 215 20% 65%;      /* muted text italic */
+    --parenthetical: 215 20% 65%;
+
+    /* Sidebar - using panel colors */
+    --sidebar-background: 220 22% 9%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 18% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 38 92% 50%;
+
+    --shadow-soft: 0 2px 8px -2px hsl(220 20% 5% / 0.4);
+    --shadow-medium: 0 4px 16px -4px hsl(220 20% 5% / 0.5);
+    --shadow-glow: 0 0 24px hsl(38 92% 50% / 0.2);
+    --shadow-paper: 0 4px 24px -8px hsl(220 30% 5% / 0.4), 0 8px 48px -16px hsl(220 30% 5% / 0.3);
+    --shadow-paper-dark: 0 4px 24px -8px hsl(220 30% 5% / 0.5), 0 8px 48px -16px hsl(220 30% 5% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  /* Screenplay editor typography */
+  .screenplay-editor {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    line-height: 1.6;
+  }
+
+  /* Base styles for all screenplay elements */
+  .screenplay-editor [contenteditable] {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+  }
+
+  /* Scene Heading - blue, bold, uppercase */
+  .screenplay-scene-heading {
+    @apply font-bold uppercase tracking-wide;
+    color: hsl(var(--scene-heading));
+    margin-bottom: 0.25em;
+  }
+
+  /* Character - magenta/pink, centered, uppercase, bold */
+  .screenplay-character {
+    @apply font-bold uppercase;
+    color: hsl(var(--character));
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Dialogue - white/dark, indented under character */
+  .screenplay-dialogue {
+    color: hsl(var(--dialogue));
+    padding-left: 1.5in;
+    padding-right: 1in;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Mobile dialogue - full width with comfortable padding */
+  @media (max-width: 768px) {
+    .screenplay-dialogue {
+      padding-left: 12px;
+      padding-right: 12px;
+      width: 100%;
+      max-width: none;
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+
+    .screenplay-parenthetical {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  /* Action - grey, left-aligned */
+  .screenplay-action {
+    color: hsl(var(--action));
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .screenplay-parenthetical {
+    @apply italic;
+    color: hsl(var(--quote));
+    padding-left: 1.25in;
+    padding-right: 1.25in;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Transition - blue, bold, right-aligned */
+  .screenplay-transition {
+    @apply font-bold uppercase text-right;
+    color: hsl(var(--transition));
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Quote - vertical line + indent style */
+  .screenplay-quote {
+    @apply whitespace-pre-wrap;
+    color: hsl(var(--quote));
+    font-size: 0.95em;
+    border-left: 2px solid hsl(var(--quote));
+    padding-left: 1em;
+    margin-left: 1em;
+    font-style: italic;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Description - italic grey */
+  .screenplay-description {
+    @apply italic;
+    color: hsl(var(--description));
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Line highlight - ultra subtle */
+  .line-highlight {
+    background: rgba(245, 158, 11, 0.04) !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .dark .line-highlight {
+    background: rgba(245, 158, 11, 0.06) !important;
+  }
+
+  /* Active toolbar button */
+  .toolbar-active {
+    background: hsl(var(--primary-orange) / 0.2);
+    border-radius: 9999px;
+  }
+
+  /* Editable div styling */
+  [contenteditable],
+  textarea,
+  input[type="text"] {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    direction: ltr !important;
+    unicode-bidi: plaintext !important;
+    text-align: left !important;
+    writing-mode: horizontal-tb !important;
+  }
+
+  textarea::placeholder,
+  input::placeholder {
+    direction: ltr;
+  }
+
+  /* Character element should override text-align */
+  .screenplay-character[contenteditable] {
+    text-align: center !important;
+  }
+
+  /* Transition element should override text-align */
+  .screenplay-transition[contenteditable] {
+    text-align: right !important;
+  }
+
+  /* Black & White Mode - Override colors for scene headings and characters */
+  .screenplay-bw-mode.screenplay-scene-heading {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .screenplay-bw-mode.screenplay-character {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .screenplay-bw-mode.screenplay-transition {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  [contenteditable]:empty:before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground) / 0.3);
+  }
+
+  /* Remove all strokes from editor elements */
+  .screenplay-editor *,
+  [contenteditable] * {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-effect {
+    @apply bg-card/80 backdrop-blur-md;
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Paper background and shadow */
+  .bg-paper-bg {
+    background-color: hsl(var(--paper-bg));
+  }
+
+  .bg-toolbar-bg {
+    background-color: hsl(var(--card));
+  }
+
+  .shadow-paper {
+    box-shadow: var(--shadow-paper);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30 transition-colors;
+}
+
+/* Focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--editor-selection));
+}
+
+/* Super Doc Editor - Theme-aware paste formatting */
+.superdoc-editor .ProseMirror {
+  color: hsl(var(--foreground)) !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+/* Force theme colors on all pasted content while preserving formatting */
+.superdoc-editor .ProseMirror * {
+  color: inherit !important;
+}
+
+/* But allow explicit color picker colors to work */
+.superdoc-editor .ProseMirror [style*="color:"] {
+  color: revert !important;
+}
+
+/* Preserve bold/italic/underline/strikethrough */
+.superdoc-editor .ProseMirror strong,
+.superdoc-editor .ProseMirror b {
+  font-weight: bold !important;
+}
+
+.superdoc-editor .ProseMirror em,
+.superdoc-editor .ProseMirror i {
+  font-style: italic !important;
+}
+
+.superdoc-editor .ProseMirror u {
+  text-decoration: underline !important;
+}
+
+.superdoc-editor .ProseMirror s,
+.superdoc-editor .ProseMirror del,
+.superdoc-editor .ProseMirror strike {
+  text-decoration: line-through !important;
+}
+
+/* Headings styling */
+.superdoc-editor .ProseMirror h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.superdoc-editor .ProseMirror h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.superdoc-editor .ProseMirror h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.superdoc-editor .ProseMirror h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Lists */
+.superdoc-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.superdoc-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.superdoc-editor .ProseMirror li {
+  margin: 0.25rem 0;
+}
+
+/* Task lists */
+.superdoc-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.superdoc-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.superdoc-editor .ProseMirror ul[data-type="taskList"] input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: hsl(var(--primary));
+}
+
+/* SuperDoc Pagination Styles - Multiple paper sheets*/
+.superdoc-pages-wrapper {
+  padding-bottom: 4rem;
+}
+
+.superdoc-page-sheet {
+  page-break-after: always;
+  break-after: page;
+}
+
+.superdoc-page-content .ProseMirror {
+  color: hsl(var(--foreground)) !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  outline: none;
+  min-height: 9in;
+}
+
+/* Placeholder styling */
+.superdoc-page-content .ProseMirror p.is-editor-empty:first-child::before {
+  color: hsl(215, 20%, 45%);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Preserve text formatting in multi-page */
+.superdoc-page-content .ProseMirror strong,
+.superdoc-page-content .ProseMirror b {
+  font-weight: bold !important;
+}
+
+.superdoc-page-content .ProseMirror em,
+.superdoc-page-content .ProseMirror i {
+  font-style: italic !important;
+}
+
+.superdoc-page-content .ProseMirror u {
+  text-decoration: underline !important;
+}
+
+.superdoc-page-content .ProseMirror s,
+.superdoc-page-content .ProseMirror del,
+.superdoc-page-content .ProseMirror strike {
+  text-decoration: line-through !important;
+}
+
+/* Headings styling in multi-page */
+.superdoc-page-content .ProseMirror h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.superdoc-page-content .ProseMirror h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.superdoc-page-content .ProseMirror h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.superdoc-page-content .ProseMirror h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Lists in multi-page */
+.superdoc-page-content .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.superdoc-page-content .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.superdoc-page-content .ProseMirror li {
+  margin: 0.25rem 0;
+}
+
+/* Task lists in multi-page */
+.superdoc-page-content .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.superdoc-page-content .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.superdoc-page-content .ProseMirror ul[data-type="taskList"] input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: hsl(var(--primary));
+}
+
+/* Page Break styling in multi-page */
+.superdoc-page-content .ProseMirror .page-break {
+  position: relative;
+  height: 3rem;
+  margin: 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  page-break-after: always;
+  break-after: page;
+}
+
+.superdoc-page-content .ProseMirror .page-break::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(220, 14%, 18%) 20%, hsl(220, 14%, 18%) 80%, transparent);
+}
+
+.superdoc-page-content .ProseMirror .page-break::after {
+  content: 'Page Break';
+  position: relative;
+  background: hsl(220, 18%, 12%);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: hsl(215, 20%, 65%);
+  border: 1px solid hsl(220, 14%, 18%);
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 1;
+}
+
+/* Print support */
+@media print {
+  .superdoc-page-sheet {
+    width: 8.5in;
+    height: 11in;
+    padding: 1in;
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+  
+  .superdoc-page-content .ProseMirror .page-break {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+  }
+  
+  .superdoc-page-number {
+    display: none;
+  }
+}
